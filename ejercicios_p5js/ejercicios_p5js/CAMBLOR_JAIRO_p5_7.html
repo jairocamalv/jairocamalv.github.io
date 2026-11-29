@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 7 - Casa Adaptable</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+function setup() {
+  // Lienzo inicial de 600 x 400 (también compatible con 300 x 200)
+  createCanvas(600, 400);
+  background(200, 230, 255); // Cielo
+
+  // Variables derivadas para adaptar la composición completa
+  let centroX = width / 2;
+  let anchoCasa = width * 0.50;  // La casa ocupa el 50% del ancho del lienzo
+  let altoCasa = height * 0.45;  // La casa ocupa el 45% del alto
+  let baseY = height * 0.80;     // Suelo de la casa situado al 80% de la altura
+
+  // 1. Base de la casa (Rectángulo)
+  stroke(50);
+  strokeWeight(2);
+  fill(245, 222, 179); // Color madera clara
+  rect(centroX - anchoCasa / 2, baseY - altoCasa, anchoCasa, altoCasa);
+
+  // 2. Tejado de la casa (Triángulo usando vértices proporcionales)
+  fill(178, 34, 34); // Color rojo teja
+  triangle(
+    centroX - anchoCasa * 0.60, baseY - altoCasa,         // Esquina inferior izquierda del tejado
+    centroX + anchoCasa * 0.60, baseY - altoCasa,         // Esquina inferior derecha del tejado
+    centroX, baseY - altoCasa - (height * 0.25)           // Pico superior del tejado
+  );
+
+  // 3. Puerta de la casa (Rectángulo proporcional)
+  fill(139, 69, 19); // Color madera oscura
+  let anchoPuerta = anchoCasa * 0.22;
+  let altoPuerta = altoCasa * 0.45;
+  rect(centroX - anchoPuerta / 2, baseY - altoPuerta, anchoPuerta, altoPuerta);
+
+  // 4. Ventana de la casa (Cuadrado proporcional situado arriba a la izquierda de la fachada)
+  fill(255, 255, 255);
+  let tamVentana = anchoCasa * 0.20;
+  rect(centroX - anchoCasa * 0.30, baseY - altoCasa * 0.75, tamVentana, tamVentana);
+}
+</script>
+</body>
+</html>

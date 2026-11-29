@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 5 - Mi creación estática</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+function setup() {
+  createCanvas(700, 500);
+  noLoop(); // Detiene el bucle de draw para que sea una escena estática
+}
+
+function draw() {
+  background(0, 0, 50);
+
+  // 1. Fondo y elementos lejanos.
+  stroke(2);
+  strokeWeight(8);
+  fill(100, 100, 100);
+  rect(0, 450, 700, 50);
+
+  stroke(2);
+  strokeWeight(8);
+  fill(200, 200, 200);
+  ellipse(500, 200, 120, 60); // Nube 1
+
+  stroke(2);
+  strokeWeight(8);
+  fill(200, 200, 200);
+  ellipse(100, 80, 140, 70); // Nube 2
+
+    // 2. Figuras principales.
+
+ stroke(2);
+ strokeWeight(8);
+ fill(300, 100, 100);
+ rect(100, 300, 300, 150);
+
+ 
+ stroke(2);
+ strokeWeight(8);
+ fill(0,0,0);
+ circle(170,420,80);
+
+
+ stroke(2);
+ strokeWeight(8);
+ fill(300, 100, 100);
+ triangle(400,300,600,450,400,450)
+
+
+ stroke(2);
+ strokeWeight(8);
+ fill(0,0,0);
+ circle(370,425,70);
+
+ stroke(2);
+ strokeWeight(8);
+ fill(0,0,200);
+ arc(200,250,100,100,0,300);
+
+ stroke(2);
+ strokeWeight(8);
+ noFill();
+ arc(200,250,100,100,90,0)
+ 
+
+  // 3. Detalles y acabados.
+ stroke(255, 255, 0);
+ strokeWeight(8);
+ line(100, 300, 400, 380);
+}
+</script>
+</body>
+</html>

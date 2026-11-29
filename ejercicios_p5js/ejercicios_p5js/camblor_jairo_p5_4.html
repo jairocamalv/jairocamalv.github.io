@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Carita sonriente con ojos virulos</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+function setup() {
+  createCanvas(400, 400);
+  background(255);  // Fondo blanco
+
+  // 1. Cabeza (círculo amarillo con contorno negro)
+  stroke(0);
+  strokeWeight(3);
+  fill(255, 220, 0);
+  ellipse(200, 200, 200, 200);
+
+  // 2. Ojos (fondos blancos de los ojos)
+  fill(255);
+  ellipse(160, 160, 40, 40); 
+  ellipse(240, 160, 40, 40); 
+  
+// 3. Pupilas virulas (desviadas hacia el centro)
+  fill(0);
+  noStroke();
+  ellipse(170, 160, 15, 15); 
+  ellipse(230, 160, 15, 15); 
+
+  // 4. Sonrisa (arco)
+  noFill();
+  stroke(0);
+  strokeWeight(4);
+  arc(200, 200, 120, 100, 0, PI);
+}
+</script>
+</body>
+</html>

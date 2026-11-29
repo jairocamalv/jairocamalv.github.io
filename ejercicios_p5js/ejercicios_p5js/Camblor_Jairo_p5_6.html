@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Práctica 6 - Mi póster</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+function setup() {
+    createCanvas(800, 500); // Lienzo de 800 x 500
+    background(20);         // Fondo oscuro
+
+    noStroke();
+
+    // 1. Título principal (Tamaño 28, centrado horizontalmente en x = 400)
+    textSize(28);
+    textAlign(CENTER, TOP);
+    fill(255, 50, 50); // Rojo competición
+    text("MOTORSPORT SPEED & PASSION", 400, 30);
+
+    // 2. Subtítulo (Tamaño 16, centrado en x = 400)
+    textSize(16);
+    fill(200, 200, 200); // Gris claro
+    text("La búsqueda constante de la máxima velocidad", 400, 75);
+
+    // 3. Etiquetas próximas a las cuatro esquinas (Tamaño 12)
+    textSize(12);
+    fill(255);
+    
+    textAlign(LEFT, TOP);
+    text("(0, 0)", 10, 10);
+
+    textAlign(RIGHT, TOP);
+    text("(800, 0)", 790, 10);
+
+    textAlign(LEFT, BOTTOM);
+    text("(0, 500)", 10, 490);
+
+    textAlign(RIGHT, BOTTOM);
+    text("(800, 500)", 790, 490);
+
+    // 4. Centro geométrico indicado con números fijos
+    textAlign(CENTER, CENTER);
+    textSize(12);
+    fill(150, 150, 255);
+    text("Centro (400, 250)", 400, 250);
+}
+</script>
+</body>
+</html>
