@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 9 - Animación del sol</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+// 1. Variables GLOBALES: se utilizan en setup() y draw().
+let x, y, v, d, r;
+
+function setup() {
+  // 2. Inicialización: se ejecuta UNA SOLA VEZ.
+  createCanvas(600, 300);
+
+  // Diámetro del sol: 15 % del lado menor.
+  d = min(width, height) * 0.25;
+
+  // Radio derivado del diámetro.
+  r = d / 2;
+
+  // Posición inicial: fuera del borde izquierdo.
+  x = -r;
+  y = height * 0.35;
+
+  // Avance horizontal por cada fotograma.
+  v = width / 800;
+}
+
+function draw() {
+  // 3. Se repinta el fondo: borra el fotograma anterior.
+  background(30, 30, 120);
+
+  // Suelo: geometría relativa al lienzo.
+  noStroke();
+  fill(20, 120, 40);
+  rect(0, height * 0.8, width, height * 0.2);
+
+  // El sol se dibuja en su posición ACTUAL.
+  fill(255, 210, 0);
+  circle(x, y, d);
+
+  // 4. Actualizar x para el SIGUIENTE fotograma.
+  x = x + v;
+}
+</script>
+</body>
+</html>
