@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 10 - Animación del sol y luna</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+ 
+// PRÁCTICA 10: dos objetos con estado propio.
+// Conserva el HTML de la Práctica 9; sustituye solo su JavaScript.
+
+
+
+// SOL: posición, velocidad, diámetro y radio.
+let xSol, ySol, vSol, dSol, rSol;
+
+
+// LUNA: sus propias variables.
+let xLuna, yLuna, vLuna, dLuna, rLuna;
+
+
+function setup() {
+  createCanvas(800, 400);
+
+
+  // 1. Inicialización del SOL.
+  dSol = min(width, height) * 0.25;
+  rSol = dSol / 2;
+  xSol = -rSol;
+  ySol = height * 0.35;
+  vSol = width / 400;
+
+
+  // 2. Inicialización de la LUNA.
+  // Su diámetro es la mitad del diámetro del sol.
+  dLuna = dSol / 2;
+  rLuna = dLuna / 2;
+
+
+  // Empieza fuera del lienzo, más abajo.
+  xLuna = +vLuna;
+  yLuna = ySol ;
+
+
+  // La luna avanza a la mitad de velocidad.
+  vLuna = vSol ;
+}
+
+
+function draw() {
+  // 3. La escena se redibuja en cada fotograma.
+  background(30, 30, 120);
+  noStroke();
+  fill(20, 120, 40);
+  rect(0, height * 0.8, width, height * 0.2);
+
+
+  // 4. Dibujamos ambos objetos.
+  fill(255, 210, 0);
+  circle(xSol, ySol, dSol);
+
+
+  fill(230);
+  circle(xLuna, yLuna, dLuna);
+
+
+  // 5. CADA objeto actualiza su propio estado.
+  xSol = xSol + vSol;
+  xLuna = xLuna + vLuna;
+}
+</script>
+</body>
+</html>
+
