@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 8 - Variables y geometría</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+
+// PRÁCTICA 11: una nube formada por tres círculos.
+// Conserva el HTML habitual con la biblioteca p5.js.
+
+
+let xNube, yNube, vNube, S;
+let dLateral, xIzq, xDer;
+
+
+function setup() {
+  createCanvas(800, 400);
+
+
+  // 1. Variables principales: posición, escala, velocidad.
+  S = min(width, height) * 0.30;
+  xNube = -S;
+  yNube = height * 0.30;
+  vNube = width / 200;
+
+
+  // 2. Tamaño derivado: se calcula una sola vez
+  // porque S no cambia durante esta práctica.
+  dLateral = S * 0.70;
+
+ 
+}
+
+
+function draw() {
+  // 3. Redibujamos el escenario.
+  background(160, 215, 245);
+  noStroke();
+  fill(70, 165, 90);
+  rect(0, height * 0.80, width, height * 0.20);
+
+
+  // 4. Posiciones DERIVADAS de la posición actual.
+  // Deben recalcularse en cada fotograma porque
+  // xNube cambia continuamente.
+  xIzq = xNube - S * 0.40;
+  xDer = xNube + S * 0.40;
+
+  // 5. Dibujamos las tres partes de la nube.
+  fill(255);
+  circle(xIzq, yNube, dLateral);
+  circle(xDer, yNube, dLateral);
+  circle(xNube, yNube, S);
+
+
+  // 6. Actualizamos UNA sola posición principal.
+  xNube = xNube + vNube;
+}
+</script>
+</body>
+</html>
